@@ -34,11 +34,7 @@
     figure.appendChild(media);
     figure.appendChild(figcaption);
 
-    // Texto del recuerdo
-    const dateBadge = document.createElement('span');
-    dateBadge.className = 'timeline-card__date';
-    dateBadge.textContent = memory.date;
-
+    // Texto del recuerdo (sin fechas)
     const title = document.createElement('h3');
     title.className = 'timeline-card__title';
     title.textContent = memory.title;
@@ -48,7 +44,6 @@
     desc.textContent = memory.description;
 
     card.appendChild(figure);
-    card.appendChild(dateBadge);
     card.appendChild(title);
     card.appendChild(desc);
 

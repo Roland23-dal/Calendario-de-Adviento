@@ -30,35 +30,30 @@ window.APP_CONFIG = {
   // 3. Línea de tiempo: Nuestra historia (recuerdos de ejemplo reemplazables)
   memories: [
     {
-      date: '[Fecha: ej. Octubre 2024]',
       title: 'Cuando nos conocimos',
       photo: 'assets/images/Imagen_5.jpeg',
       caption: 'El inicio de todo',
       description: 'A pesar de que nos conocimos hace 4 años aun sigo aprediendo de ti mi amor, pasando momentos felices y complicados, aunque aun no lo creas, me haces mejor persona cada día'
     },
     {
-      date: '[Fecha: ej. Noviembre 2024]',
       title: 'Nuestra primera fotografía',
       photo: 'assets/images/Imagen_2.jpeg',
       caption: 'Recuerdos bonitos',
       description: 'Recuerdos que quedan en fotos, nuestra primera fotito juntos, mira nuestras caritas de peques, quien iva a pensar que en ese momentos, contruiriamos una bonita historia de amor '
     },
     {
-      date: '[Fecha: ej. Enero 2025]',
       title: 'Un momento que nunca olvidaré',
       photo: 'assets/images/Imagen_4.jpeg',
       caption: 'Inolvidable',
       description: 'Un momento inolvidable, nuestra primera fiestita juntos mi vida, un momento que jamas olvidare, aun me acuerdo como te veias nerviosita  '
     },
     {
-      date: '[Fecha: ej. Mayo 2025]',
       title: 'Uno de nuestros días favoritos',
       photo: 'assets/images/Imagen_3.jpeg',
       caption: 'Mi día favorito contigo',
       description: 'Este dia, este momento hermoso contigo miamor, nuestra mejor foto jajaja, te amo mi vida, y aun recuerdo mi tazita que aun la tengo, fue ese dia que la regalaste para mi cumpleaaños'
     },
     {
-      date: '[Fecha: ej. Diciembre 2025]',
       title: 'Nuestro recuerdo más especial',
       photo: 'assets/images/Imagen_6.jpeg',
       caption: 'Tú y yo ',
