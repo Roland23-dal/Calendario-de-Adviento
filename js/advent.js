@@ -140,7 +140,9 @@
 
       envelope.innerHTML = `
         <div class="envelope__flap"></div>
-        <div class="envelope__seal" aria-hidden="true">❤️</div>
+        <div class="envelope__seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
       `;
 
       const hint = document.createElement('p');
@@ -249,7 +251,7 @@
         const redeemBtn = document.createElement('button');
         redeemBtn.type = 'button';
         redeemBtn.className = 'btn btn--wine';
-        redeemBtn.textContent = 'Canjear vale ❤️';
+        redeemBtn.textContent = 'Canjear vale';
         redeemBtn.addEventListener('click', () => {
           setVoucherRedeemed(gift.id);
           redeemBtn.replaceWith(
@@ -259,7 +261,7 @@
             })
           );
           if (typeof window.showToast === 'function') {
-            window.showToast('¡Vale guardado! Solo muéstrame esta pantalla ❤️');
+            window.showToast('¡Vale guardado! Solo muéstrame esta pantalla');
           }
         });
         voucher.appendChild(redeemBtn);
@@ -458,7 +460,7 @@
         } else if (!unlockInfo.unlocked) {
           const status = document.createElement('span');
           status.className = 'gift-card__status gift-card__status--locked';
-          status.textContent = 'Cerrado 🔒';
+          status.textContent = 'Cerrado';
           btn.appendChild(status);
         }
 
@@ -514,28 +516,17 @@
 
     renderGrid();
 
+
     // Acertijo navideño (botón debajo del regalo 5)
     const riddleBtn = document.getElementById('riddle-btn');
     const riddleCfg = config.riddle;
+
     if (riddleBtn && riddleCfg) {
       const btnSpan = riddleBtn.querySelector('span');
-      if (btnSpan && riddleCfg.buttonText) btnSpan.textContent = riddleCfg.buttonText;
 
-      const isRiddleSolved = () => {
-        try {
-          return localStorage.getItem(STORAGE_RIDDLE_KEY) === 'true';
-        } catch {
-          return false;
-        }
-      };
-
-      const markRiddleSolved = () => {
-        try {
-          localStorage.setItem(STORAGE_RIDDLE_KEY, 'true');
-        } catch {
-          // Ignorar si LocalStorage no está disponible
-        }
-      };
+      if (btnSpan && riddleCfg.buttonText) {
+        btnSpan.textContent = riddleCfg.buttonText;
+      }
 
       const buildRiddleLetter = () => {
         const box = document.createElement('div');
@@ -566,23 +557,19 @@
         box.appendChild(tag);
         box.appendChild(title);
         box.appendChild(paper);
+
         return box;
       };
 
       const openRiddleModal = (triggerEl) => {
         if (!modal || !modalBody) return;
+
         lastTriggerEl = triggerEl;
         modalBody.innerHTML = '';
 
-        if (isRiddleSolved()) {
-          modalBody.appendChild(buildRiddleLetter());
-          modal.hidden = false;
-          document.body.style.overflow = 'hidden';
-          closeBtn?.focus();
-          return;
-        }
-
-        const expectedPin = String(riddleCfg.pin || '23071530');
+        // PIN: no se guarda el progreso.
+        // Siempre deberá introducirlo nuevamente.
+        const expectedPin = String(riddleCfg.pin || '23073015');
         let entered = '';
 
         const wrap = document.createElement('div');
@@ -590,7 +577,7 @@
 
         const tag = document.createElement('span');
         tag.className = 'modal__tag';
-        tag.textContent = 'Acertijo navideño ✨';
+        tag.textContent = 'Acertijo navideño';
 
         const title = document.createElement('h3');
         title.id = 'modal-title';
@@ -601,9 +588,12 @@
         subtitle.className = 'pin-modal__subtitle';
         subtitle.textContent = `Toca los números para completar el PIN de ${expectedPin.length} dígitos.`;
 
+        // Indicadores del PIN
         const dotsWrap = document.createElement('div');
         dotsWrap.className = 'pin-dots';
+
         const dotEls = [];
+
         for (let i = 0; i < expectedPin.length; i++) {
           const dot = document.createElement('span');
           dot.className = 'pin-dot';
@@ -629,17 +619,26 @@
           });
         };
 
+        // Comprobar PIN
         const checkPin = () => {
           if (entered.length < expectedPin.length) return;
+
           if (entered === expectedPin) {
-            markRiddleSolved();
+            // PIN correcto: mostrar carta
+            // No se guarda ningún dato.
             modalBody.innerHTML = '';
             modalBody.appendChild(buildRiddleLetter());
+
+            closeBtn?.focus();
+
           } else {
-            feedback.textContent = 'Mmm... ese no es el código todavía. ¡Revisa las pistas!';
+            feedback.textContent =
+              'Mmm... ese no es el código todavía. ¡Revisa las pistas!';
+
             dotsWrap.classList.remove('is-shaking');
             void dotsWrap.offsetWidth;
             dotsWrap.classList.add('is-shaking');
+
             setTimeout(() => {
               entered = '';
               updateDots();
@@ -647,7 +646,14 @@
           }
         };
 
-        const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Limpiar', '0', '⌫'];
+        // Teclado táctil
+        const keys = [
+          '1', '2', '3',
+          '4', '5', '6',
+          '7', '8', '9',
+          'Limpiar', '0', '⌫'
+        ];
+
         keys.forEach((key) => {
           const kBtn = document.createElement('button');
           kBtn.type = 'button';
@@ -660,12 +666,15 @@
 
           kBtn.addEventListener('click', () => {
             feedback.textContent = '';
+
             if (key === 'Limpiar') {
               entered = '';
               updateDots();
+
             } else if (key === '⌫') {
               entered = entered.slice(0, -1);
               updateDots();
+
             } else if (entered.length < expectedPin.length) {
               entered += key;
               updateDots();
@@ -679,12 +688,14 @@
         // Pistas
         const hintsBox = document.createElement('div');
         hintsBox.className = 'pin-hints';
+
         const hintsTitle = document.createElement('p');
         hintsTitle.className = 'pin-hints__title';
         hintsTitle.textContent = 'Pistas';
 
         const hintsList = document.createElement('ol');
         hintsList.className = 'pin-hints__list';
+
         (riddleCfg.hints || []).forEach((h) => {
           const li = document.createElement('li');
           li.textContent = h;
@@ -694,6 +705,7 @@
         hintsBox.appendChild(hintsTitle);
         hintsBox.appendChild(hintsList);
 
+        // Construir modal
         wrap.appendChild(tag);
         wrap.appendChild(title);
         wrap.appendChild(subtitle);
@@ -703,12 +715,16 @@
         wrap.appendChild(hintsBox);
 
         modalBody.appendChild(wrap);
+
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
+
         closeBtn?.focus();
       };
 
-      riddleBtn.addEventListener('click', () => openRiddleModal(riddleBtn));
+      riddleBtn.addEventListener('click', () => {
+        openRiddleModal(riddleBtn);
+      });
     }
   };
 })();

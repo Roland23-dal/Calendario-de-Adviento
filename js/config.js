@@ -163,19 +163,18 @@ window.APP_CONFIG = {
   // 7. Acertijo navideño (botón debajo del regalo 5 con PIN táctil y carta secreta)
   riddle: {
     buttonText: 'Acertijo navideño',
-    pin: '23071530',
+    pin: '23073015',
     hints: [
       'Fechas importantes de nosotros, ojo de ambos.',
       'La suma de dichas fechas será tu próximo número.',
       'La suma de todos tus regalos.'
     ],
     letterTag: 'Acertijo navideño · Carta secreta',
-    letterTitle: '¡Adivinaste el código, mi amor! ❤️',
+    letterTitle: '¡Adivinaste el código, mi amor!',
     letterParagraphs: [
-      'Espacio para escribir tu mensaje bonito aquí.',
-      'Puedes editar este texto y agregar todos los párrafos que quieras en js/config.js dentro de la sección riddle.'
+      '¡Mi amor, acertaste el acertijo! - Sabía que lo lograrías, así como sé que puedes lograr todo aquello que te propones. Sé que en el camino a veces aparecen momentos difíciles, obstáculos y situaciones que ponen a prueba tu paciencia y tus fuerzas, pero también sé que eres capaz de superarlos y seguir adelante.Era todo un reto, ¿verdad,mi vida? JAJAJA. Pues lo superaste, y una vez más queda demostrado lo perseverante, capaz y constante que eres cuando realmente quieres conseguir algo. Admiro mucho esa parte de ti, esas ganas de seguir adelante incluso cuando las cosas no son fáciles. Nunca dudes de todo lo que puedes lograr ni de lo orgulloso que estoy de ti. Y aunque esta vez tú hayas ganado el reto, creo que el verdadero afortunado soy yo, porque entre tantas cosas bonitas que tiene la vida, tuve la suerte de encontrarme contigo y ganar el regalo más bonito: tenerte a mi lado. Te amo muchísimo. ',
     ],
-    letterSignature: 'Con todo mi amor ❤️'
+    letterSignature: 'Con todo mi amor, Andreé'
   },
 
   // 8. Pantalla final (aparece al abrir los cinco regalos)
