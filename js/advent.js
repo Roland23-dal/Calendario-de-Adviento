@@ -7,6 +7,7 @@
 (function () {
   const STORAGE_OPENED_KEY = 'nuestro_diciembre_opened_v2';
   const STORAGE_VOUCHER_KEY = 'nuestro_diciembre_voucher_v2';
+  const STORAGE_RIDDLE_KEY = 'nuestro_diciembre_riddle_v1';
 
   const BOX_PALETTES = {
     pink: { box: '#F5DDE4', lid: '#EBC2CE', ribbon: '#702B3D' },
@@ -512,5 +513,202 @@
     }
 
     renderGrid();
+
+    // Acertijo navideño (botón debajo del regalo 5)
+    const riddleBtn = document.getElementById('riddle-btn');
+    const riddleCfg = config.riddle;
+    if (riddleBtn && riddleCfg) {
+      const btnSpan = riddleBtn.querySelector('span');
+      if (btnSpan && riddleCfg.buttonText) btnSpan.textContent = riddleCfg.buttonText;
+
+      const isRiddleSolved = () => {
+        try {
+          return localStorage.getItem(STORAGE_RIDDLE_KEY) === 'true';
+        } catch {
+          return false;
+        }
+      };
+
+      const markRiddleSolved = () => {
+        try {
+          localStorage.setItem(STORAGE_RIDDLE_KEY, 'true');
+        } catch {
+          // Ignorar si LocalStorage no está disponible
+        }
+      };
+
+      const buildRiddleLetter = () => {
+        const box = document.createElement('div');
+
+        const tag = document.createElement('span');
+        tag.className = 'modal__tag';
+        tag.textContent = riddleCfg.letterTag || 'Acertijo navideño';
+
+        const title = document.createElement('h3');
+        title.id = 'modal-title';
+        title.className = 'modal__title';
+        title.textContent = riddleCfg.letterTitle || '¡Lo lograste!';
+
+        const paper = document.createElement('div');
+        paper.className = 'letter-paper is-visible';
+
+        (riddleCfg.letterParagraphs || []).forEach((text) => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          paper.appendChild(p);
+        });
+
+        const sign = document.createElement('p');
+        sign.className = 'letter-paper__sign handwritten';
+        sign.textContent = riddleCfg.letterSignature || '';
+        paper.appendChild(sign);
+
+        box.appendChild(tag);
+        box.appendChild(title);
+        box.appendChild(paper);
+        return box;
+      };
+
+      const openRiddleModal = (triggerEl) => {
+        if (!modal || !modalBody) return;
+        lastTriggerEl = triggerEl;
+        modalBody.innerHTML = '';
+
+        if (isRiddleSolved()) {
+          modalBody.appendChild(buildRiddleLetter());
+          modal.hidden = false;
+          document.body.style.overflow = 'hidden';
+          closeBtn?.focus();
+          return;
+        }
+
+        const expectedPin = String(riddleCfg.pin || '23071530');
+        let entered = '';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'pin-modal';
+
+        const tag = document.createElement('span');
+        tag.className = 'modal__tag';
+        tag.textContent = 'Acertijo navideño ✨';
+
+        const title = document.createElement('h3');
+        title.id = 'modal-title';
+        title.className = 'modal__title';
+        title.textContent = 'Ingresa el código secreto';
+
+        const subtitle = document.createElement('p');
+        subtitle.className = 'pin-modal__subtitle';
+        subtitle.textContent = `Toca los números para completar el PIN de ${expectedPin.length} dígitos.`;
+
+        const dotsWrap = document.createElement('div');
+        dotsWrap.className = 'pin-dots';
+        const dotEls = [];
+        for (let i = 0; i < expectedPin.length; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'pin-dot';
+          dotsWrap.appendChild(dot);
+          dotEls.push(dot);
+        }
+
+        const feedback = document.createElement('p');
+        feedback.className = 'pin-feedback';
+
+        const pad = document.createElement('div');
+        pad.className = 'pin-pad';
+
+        const updateDots = () => {
+          dotEls.forEach((dot, idx) => {
+            if (idx < entered.length) {
+              dot.textContent = entered[idx];
+              dot.classList.add('is-filled');
+            } else {
+              dot.textContent = '';
+              dot.classList.remove('is-filled');
+            }
+          });
+        };
+
+        const checkPin = () => {
+          if (entered.length < expectedPin.length) return;
+          if (entered === expectedPin) {
+            markRiddleSolved();
+            modalBody.innerHTML = '';
+            modalBody.appendChild(buildRiddleLetter());
+          } else {
+            feedback.textContent = 'Mmm... ese no es el código todavía. ¡Revisa las pistas!';
+            dotsWrap.classList.remove('is-shaking');
+            void dotsWrap.offsetWidth;
+            dotsWrap.classList.add('is-shaking');
+            setTimeout(() => {
+              entered = '';
+              updateDots();
+            }, 450);
+          }
+        };
+
+        const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Limpiar', '0', '⌫'];
+        keys.forEach((key) => {
+          const kBtn = document.createElement('button');
+          kBtn.type = 'button';
+          kBtn.className = 'pin-key';
+          kBtn.textContent = key;
+
+          if (key === 'Limpiar' || key === '⌫') {
+            kBtn.classList.add('pin-key--action');
+          }
+
+          kBtn.addEventListener('click', () => {
+            feedback.textContent = '';
+            if (key === 'Limpiar') {
+              entered = '';
+              updateDots();
+            } else if (key === '⌫') {
+              entered = entered.slice(0, -1);
+              updateDots();
+            } else if (entered.length < expectedPin.length) {
+              entered += key;
+              updateDots();
+              checkPin();
+            }
+          });
+
+          pad.appendChild(kBtn);
+        });
+
+        // Pistas
+        const hintsBox = document.createElement('div');
+        hintsBox.className = 'pin-hints';
+        const hintsTitle = document.createElement('p');
+        hintsTitle.className = 'pin-hints__title';
+        hintsTitle.textContent = 'Pistas';
+
+        const hintsList = document.createElement('ol');
+        hintsList.className = 'pin-hints__list';
+        (riddleCfg.hints || []).forEach((h) => {
+          const li = document.createElement('li');
+          li.textContent = h;
+          hintsList.appendChild(li);
+        });
+
+        hintsBox.appendChild(hintsTitle);
+        hintsBox.appendChild(hintsList);
+
+        wrap.appendChild(tag);
+        wrap.appendChild(title);
+        wrap.appendChild(subtitle);
+        wrap.appendChild(dotsWrap);
+        wrap.appendChild(feedback);
+        wrap.appendChild(pad);
+        wrap.appendChild(hintsBox);
+
+        modalBody.appendChild(wrap);
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        closeBtn?.focus();
+      };
+
+      riddleBtn.addEventListener('click', () => openRiddleModal(riddleBtn));
+    }
   };
 })();

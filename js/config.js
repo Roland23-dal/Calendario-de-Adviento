@@ -160,7 +160,25 @@ window.APP_CONFIG = {
     }
   ],
 
-  // 7. Pantalla final (aparece al abrir los cinco regalos)
+  // 7. Acertijo navideño (botón debajo del regalo 5 con PIN táctil y carta secreta)
+  riddle: {
+    buttonText: 'Acertijo navideño',
+    pin: '23071530',
+    hints: [
+      'Fechas importantes de nosotros, ojo de ambos.',
+      'La suma de dichas fechas será tu próximo número.',
+      'La suma de todos tus regalos.'
+    ],
+    letterTag: 'Acertijo navideño · Carta secreta',
+    letterTitle: '¡Adivinaste el código, mi amor! ❤️',
+    letterParagraphs: [
+      'Espacio para escribir tu mensaje bonito aquí.',
+      'Puedes editar este texto y agregar todos los párrafos que quieras en js/config.js dentro de la sección riddle.'
+    ],
+    letterSignature: 'Con todo mi amor ❤️'
+  },
+
+  // 8. Pantalla final (aparece al abrir los cinco regalos)
   finale: {
     heading: 'Gracias por ser parte de mi vida',
     photo: 'assets/images/final.svg',

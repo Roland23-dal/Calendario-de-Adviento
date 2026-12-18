@@ -733,6 +733,130 @@ body.is-intro-revealed .music-btn { transition-delay: 1.9s; }
   text-align: center;
 }
 
+.riddle-cta-wrap {
+  margin-top: 26px;
+  text-align: center;
+}
+
+/* Modal de Acertijo Navideño (PIN táctil y pistas) */
+.pin-modal {
+  text-align: center;
+}
+
+.pin-modal__subtitle {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pin-dots.is-shaking {
+  animation: pinShake 0.4s ease;
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.pin-dot {
+  width: 28px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(185, 111, 131, 0.45);
+  background: var(--paper-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--wine-red);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pin-dot.is-filled {
+  border-color: var(--wine-red);
+  background: rgba(245, 221, 228, 0.65);
+}
+
+.pin-feedback {
+  min-height: 22px;
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  color: var(--wine-red);
+}
+
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 270px;
+  margin: 0 auto 18px;
+}
+
+.pin-key {
+  min-height: 52px;
+  border: 1px solid rgba(185, 111, 131, 0.35);
+  border-radius: 14px;
+  background: var(--paper-white);
+  color: var(--wine-red);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(112, 43, 61, 0.08);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.pin-key:active {
+  transform: scale(0.94);
+  background: var(--pink-soft);
+}
+
+.pin-key--action {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  background: rgba(245, 221, 228, 0.45);
+}
+
+.pin-hints {
+  text-align: left;
+  padding: 14px 16px;
+  background: rgba(255, 253, 249, 0.85);
+  border: 1px dashed rgba(82, 107, 82, 0.45);
+  border-radius: 14px;
+}
+
+.pin-hints__title {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pine-green);
+}
+
+.pin-hints__list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: var(--ink-dark);
+}
+
+.pin-hints__list li + li {
+  margin-top: 6px;
+}
+
 /* ==========================================================================
    5. PANTALLA FINAL
    ========================================================================== */
